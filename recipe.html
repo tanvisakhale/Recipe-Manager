@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details - Recipe Manager</title>
+    <!-- for icons  -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <!-- bootstrap  -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <!-- custom css  -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body-fixed">
+    <!-- Header section -->
+    <header class="site-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2">
+                    <div class="header-logo">
+                        <a href="index.html">
+                            <img src="logo.png" width="160" height="36" alt="Logo">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-10">
+                    <div class="main-navigation">
+                        <button class="menu-toggle"><span></span><span></span></button>
+                        <nav class="header-menu">
+                            <ul class="menu food-nav-menu">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="menu.html">Menu</a></li>
+                                <li><a href="#gallery">Gallery</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </nav>
+                        <div class="header-right">
+                            <form action="#" class="header-search-form for-des">
+                                <input type="search" class="form-input" placeholder="Search Here...">
+                                <button type="submit">
+                                    <i class="uil uil-search"></i>
+                                </button>
+                            </form>
+                            <a href="javascript:void(0)" class="header-btn header-cart">
+                                <i class="uil uil-shopping-bag"></i>
+                                <span class="cart-number">3</span>
+                            </a>
+                            <a href="login.html" class="header-btn">
+                                <i class="uil uil-signin"></i>
+                            </a>
+                            <a href="signup.html" class="header-btn">
+                                <i class="uil uil-user-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="recipe-section section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="recipe-content" id="recipeContent">
+                        <!-- Recipe content will be loaded dynamically -->
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="recipe-sidebar sticky-sidebar">
+                        <div class="recipe-info-box">
+                            <h3 class="sidebar-title">Recipe Information</h3>
+                            <div id="recipeInfo">
+                                <!-- Recipe info will be loaded dynamically -->
+                            </div>
+                        </div>
+                        <div class="adjust-servings-box">
+                            <h3 class="sidebar-title">Adjust Servings</h3>
+                            <div class="servings-calculator">
+                                <div class="form-group">
+                                    <label for="currentServings">Current Servings:</label>
+                                    <input type="number" id="currentServings" class="form-control" value="4" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="desiredServings">Desired Servings:</label>
+                                    <input type="number" id="desiredServings" class="form-control" value="6" min="1">
+                                </div>
+                                <button class="btn-primary w-100" onclick="adjustServings()">
+                                    <i class="uil uil-calculator"></i> Calculate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts section -->
+    <script src="assets/js/jquery-3.5.1.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    
+    <script>
+        // Recipe data
+        const recipes = {
+            1: {
+                name: "Fresh Chicken Veggies",
+                category: "Breakfast",
+                prepTime: "15 mins",
+                cookTime: "20 mins",
+                totalTime: "35 mins",
+                servings: 4,
+                calories: 120,
+                image: "assets/images/dish/1.png",
+                description: "A delicious and healthy breakfast dish made with fresh chicken and seasonal vegetables.",
+                ingredients: [
+                    "2 chicken breasts, diced",
+                    "2 cups mixed vegetables (carrots, broccoli, bell peppers)",
+                    "2 tablespoons olive oil",
+                    "2 cloves garlic, minced",
+                    "1 teaspoon mixed herbs",
+                    "Salt and pepper to taste"
+                ],
+                instructions: [
+                    "Heat olive oil in a large pan over medium heat.",
+                    "Add minced garlic and sauté until fragrant.",
+                    "Add diced chicken and cook until golden brown.",
+                    "Add mixed vegetables and cook until tender-crisp.",
+                    "Season with mixed herbs, salt, and pepper.",
+                    "Serve hot with your choice of sides."
+                ],
+                tips: [
+                    "Use fresh vegetables for the best flavor and nutrition",
+                    "Don't overcook the vegetables to maintain their crunch",
+                    "You can prep the ingredients ahead for quick cooking"
+                ]
+            },
+            2: {
+                name: "Grilled Fish with Herbs",
+                category: "Lunch",
+                prepTime: "20 mins",
+                cookTime: "15 mins",
+                totalTime: "35 mins",
+                servings: 2,
+                calories: 180,
+                image: "assets/images/dish/2.png",
+                description: "Perfectly grilled fish seasoned with fresh herbs and lemon, served with a side of roasted vegetables.",
+                ingredients: [
+                    "2 fish fillets (salmon or sea bass)",
+                    "2 tablespoons olive oil",
+                    "2 tablespoons fresh herbs (parsley, dill, thyme)",
+                    "1 lemon",
+                    "2 cloves garlic, minced",
+                    "Salt and pepper to taste",
+                    "Mixed vegetables for roasting"
+                ],
+                instructions: [
+                    "Preheat the grill to medium-high heat.",
+                    "Pat the fish fillets dry and brush with olive oil.",
+                    "Mix minced garlic with chopped herbs.",
+                    "Season fish with salt, pepper, and herb mixture.",
+                    "Grill fish for 4-5 minutes per side until cooked through.",
+                    "Squeeze fresh lemon juice over the fish before serving.",
+                    "Serve with roasted vegetables."
+                ],
+                tips: [
+                    "Choose fresh fish for the best flavor",
+                    "Don't move the fish too much while grilling",
+                    "Use a fish spatula for easy flipping"
+                ]
+            },
+            3: {
+                name: "Mushroom Risotto",
+                category: "Dinner",
+                prepTime: "10 mins",
+                cookTime: "25 mins",
+                totalTime: "35 mins",
+                servings: 4,
+                calories: 220,
+                image: "assets/images/dish/3.png",
+                description: "Creamy Italian risotto made with arborio rice and mixed mushrooms, finished with parmesan cheese.",
+                ingredients: [
+                    "1½ cups arborio rice",
+                    "4 cups vegetable broth",
+                    "2 cups mixed mushrooms, sliced",
+                    "1 onion, finely chopped",
+                    "2 cloves garlic, minced",
+                    "½ cup white wine (optional)",
+                    "½ cup grated parmesan cheese",
+                    "2 tablespoons butter",
+                    "2 tablespoons olive oil",
+                    "Salt and pepper to taste",
+                    "Fresh parsley for garnish"
+                ],
+                instructions: [
+                    "Heat broth in a separate pot and keep warm.",
+                    "Sauté mushrooms in olive oil until golden, set aside.",
+                    "In the same pan, cook onion and garlic until soft.",
+                    "Add rice and toast for 2 minutes.",
+                    "Add wine if using and stir until absorbed.",
+                    "Add warm broth one ladle at a time, stirring constantly.",
+                    "Continue adding broth until rice is creamy and al dente.",
+                    "Stir in mushrooms, butter, and parmesan cheese.",
+                    "Season with salt and pepper.",
+                    "Garnish with parsley and serve hot."
+                ],
+                tips: [
+                    "Keep the broth warm while cooking",
+                    "Stir constantly for creamy texture",
+                    "Don't rush the cooking process"
+                ]
+            },
+            4: {
+                name: "Classic Pancakes",
+                category: "Breakfast",
+                prepTime: "15 mins",
+                cookTime: "15 mins",
+                totalTime: "30 mins",
+                servings: 4,
+                calories: 350,
+                image: "assets/images/dish/4.png",
+                description: "Light and fluffy pancakes served with maple syrup and fresh berries. Perfect for a weekend breakfast!",
+                ingredients: [
+                    "2 cups all-purpose flour",
+                    "2 tablespoons sugar",
+                    "2 teaspoons baking powder",
+                    "1/2 teaspoon salt",
+                    "2 cups milk",
+                    "2 large eggs",
+                    "2 tablespoons melted butter",
+                    "Maple syrup for serving",
+                    "Fresh berries for garnish"
+                ],
+                instructions: [
+                    "In a large bowl, whisk together flour, sugar, baking powder, and salt.",
+                    "In another bowl, whisk milk, eggs, and melted butter until combined.",
+                    "Pour wet ingredients into dry ingredients and whisk until just combined. Don't overmix.",
+                    "Heat a non-stick pan or griddle over medium heat.",
+                    "Pour 1/4 cup batter for each pancake.",
+                    "Cook until bubbles form on surface, then flip and cook other side until golden.",
+                    "Serve warm with maple syrup and fresh berries."
+                ],
+                tips: [
+                    "Let the batter rest for 5 minutes before cooking",
+                    "Don't overmix the batter - some small lumps are okay",
+                    "Keep pancakes warm in a low-temperature oven while making the batch"
+                ]
+            },
+            5: {
+                name: "Quinoa Buddha Bowl",
+                category: "Lunch",
+                prepTime: "20 mins",
+                cookTime: "20 mins",
+                totalTime: "40 mins",
+                servings: 2,
+                calories: 280,
+                image: "assets/images/dish/5.png",
+                description: "A nutritious and colorful bowl packed with quinoa, roasted vegetables, and a tahini dressing.",
+                ingredients: [
+                    "1 cup quinoa",
+                    "2 cups mixed vegetables (sweet potato, broccoli, chickpeas)",
+                    "1 avocado, sliced",
+                    "2 tablespoons olive oil",
+                    "1 tablespoon tahini",
+                    "1 lemon, juiced",
+                    "Salt and pepper to taste",
+                    "Mixed seeds for topping"
+                ],
+                instructions: [
+                    "Cook quinoa according to package instructions.",
+                    "Preheat oven to 200°C (400°F).",
+                    "Toss vegetables with olive oil, salt, and pepper.",
+                    "Roast vegetables for 20 minutes until tender.",
+                    "Make dressing by mixing tahini, lemon juice, and 2 tablespoons water.",
+                    "Assemble bowls with quinoa, roasted vegetables, and avocado.",
+                    "Drizzle with tahini dressing and sprinkle with seeds."
+                ],
+                tips: [
+                    "Prep vegetables in similar sizes for even cooking",
+                    "Make extra dressing to use throughout the week",
+                    "Can be served warm or cold"
+                ]
+            },
+            6: {
+                name: "Grilled Chicken Steak",
+                category: "Dinner",
+                prepTime: "30 mins",
+                cookTime: "15 mins",
+                totalTime: "45 mins",
+                servings: 2,
+                calories: 420,
+                image: "assets/images/dish/6.png",
+                description: "Juicy grilled chicken steak served with herb butter and seasonal vegetables.",
+                ingredients: [
+                    "2 chicken breast steaks",
+                    "2 tablespoons olive oil",
+                    "4 tablespoons herb butter",
+                    "2 cloves garlic, minced",
+                    "1 teaspoon mixed herbs",
+                    "Salt and pepper to taste",
+                    "Seasonal vegetables for sides"
+                ],
+                instructions: [
+                    "Marinate chicken with olive oil, garlic, and herbs for 30 minutes.",
+                    "Preheat grill to medium-high heat.",
+                    "Season chicken with salt and pepper.",
+                    "Grill chicken for 6-7 minutes per side.",
+                    "Let rest for 5 minutes before serving.",
+                    "Top with herb butter and serve with grilled vegetables."
+                ],
+                tips: [
+                    "Bring chicken to room temperature before grilling",
+                    "Don't move the chicken too much while grilling",
+                    "Let it rest to keep the juices in"
+                ]
+            },
+            7: {
+                name: "Avocado Toast",
+                category: "Breakfast",
+                prepTime: "10 mins",
+                cookTime: "5 mins",
+                totalTime: "15 mins",
+                servings: 2,
+                calories: 280,
+                image: "assets/images/dish/7.jpg",
+                description: "Creamy avocado spread on toasted sourdough bread, topped with eggs and microgreens.",
+                ingredients: [
+                    "2 ripe avocados",
+                    "4 slices sourdough bread",
+                    "2 eggs",
+                    "1 lemon, juiced",
+                    "Red pepper flakes",
+                    "Salt and pepper to taste",
+                    "Microgreens for garnish"
+                ],
+                instructions: [
+                    "Toast the sourdough bread until golden brown.",
+                    "Mash avocados with lemon juice, salt, and pepper.",
+                    "Poach or fry eggs to your liking.",
+                    "Spread mashed avocado on toast.",
+                    "Top with egg, red pepper flakes, and microgreens.",
+                    "Season with additional salt and pepper if needed."
+                ],
+                tips: [
+                    "Use ripe but firm avocados",
+                    "Add a drizzle of olive oil before serving",
+                    "Serve immediately while toast is crispy"
+                ]
+            },
+            8: {
+                name: "Mediterranean Salad",
+                category: "Lunch",
+                prepTime: "15 mins",
+                cookTime: "0 mins",
+                totalTime: "15 mins",
+                servings: 2,
+                calories: 220,
+                image: "assets/images/dish/8.jpg",
+                description: "Fresh and light Mediterranean salad with feta cheese, olives, and homemade vinaigrette.",
+                ingredients: [
+                    "2 cups mixed greens",
+                    "1 cucumber, diced",
+                    "1 cup cherry tomatoes",
+                    "1/2 red onion, sliced",
+                    "100g feta cheese",
+                    "1/2 cup Kalamata olives",
+                    "3 tablespoons olive oil",
+                    "1 tablespoon balsamic vinegar"
+                ],
+                instructions: [
+                    "Wash and prep all vegetables.",
+                    "Combine greens, cucumber, tomatoes, and onion in a bowl.",
+                    "Add crumbled feta cheese and olives.",
+                    "Mix olive oil and balsamic vinegar for dressing.",
+                    "Drizzle dressing over salad just before serving.",
+                    "Toss gently to combine all ingredients."
+                ],
+                tips: [
+                    "Use good quality feta cheese",
+                    "Add dressing just before serving",
+                    "Can add grilled chicken for extra protein"
+                ]
+            },
+            9: {
+                name: "Seafood Pasta",
+                category: "Dinner",
+                prepTime: "15 mins",
+                cookTime: "20 mins",
+                totalTime: "35 mins",
+                servings: 2,
+                calories: 380,
+                image: "assets/images/dish/9.jpg",
+                description: "Delicious pasta with mixed seafood in a light white wine sauce.",
+                ingredients: [
+                    "300g linguine pasta",
+                    "200g mixed seafood (shrimp, mussels, calamari)",
+                    "3 cloves garlic, minced",
+                    "1/2 cup white wine",
+                    "2 tablespoons olive oil",
+                    "Fresh parsley, chopped",
+                    "Red pepper flakes",
+                    "Salt and pepper to taste"
+                ],
+                instructions: [
+                    "Cook pasta according to package instructions.",
+                    "Heat olive oil and sauté garlic until fragrant.",
+                    "Add seafood and cook until just done.",
+                    "Pour in white wine and simmer for 2 minutes.",
+                    "Add cooked pasta to the pan and toss to combine.",
+                    "Season with salt, pepper, and red pepper flakes.",
+                    "Garnish with fresh parsley and serve."
+                ],
+                tips: [
+                    "Use fresh seafood for best results",
+                    "Don't overcook the seafood",
+                    "Reserve some pasta water to adjust sauce consistency"
+                ]
+            },
+            10: {
+                name: "French Toast",
+                category: "Breakfast",
+                prepTime: "10 mins",
+                cookTime: "15 mins",
+                totalTime: "25 mins",
+                servings: 4,
+                calories: 320,
+                image: "assets/images/dish/10.jpg",
+                description: "Classic French toast with a hint of vanilla and cinnamon, served with maple syrup and fresh berries.",
+                ingredients: [
+                    "8 slices brioche bread",
+                    "4 large eggs",
+                    "1 cup milk",
+                    "1 teaspoon vanilla extract",
+                    "1/2 teaspoon ground cinnamon",
+                    "2 tablespoons butter",
+                    "Maple syrup for serving",
+                    "Mixed berries for garnish",
+                    "Powdered sugar for dusting"
+                ],
+                instructions: [
+                    "Whisk together eggs, milk, vanilla, and cinnamon in a shallow bowl.",
+                    "Dip each slice of bread in the egg mixture, coating both sides.",
+                    "Heat butter in a large skillet over medium heat.",
+                    "Cook bread for 2-3 minutes per side until golden brown.",
+                    "Dust with powdered sugar.",
+                    "Serve warm with maple syrup and fresh berries."
+                ],
+                tips: [
+                    "Use slightly stale bread for better absorption",
+                    "Don't soak the bread too long",
+                    "Keep cooked French toast warm in a low-temperature oven"
+                ]
+            },
+            11: {
+                name: "Teriyaki Chicken Bowl",
+                category: "Lunch",
+                prepTime: "15 mins",
+                cookTime: "20 mins",
+                totalTime: "35 mins",
+                servings: 2,
+                calories: 450,
+                image: "assets/images/dish/11.webp",
+                description: "Japanese-inspired chicken bowl with homemade teriyaki sauce, served over steamed rice with vegetables.",
+                ingredients: [
+                    "400g chicken thighs, diced",
+                    "1 cup steamed rice",
+                    "2 cups mixed vegetables (broccoli, carrots, snap peas)",
+                    "4 tablespoons soy sauce",
+                    "2 tablespoons mirin",
+                    "2 tablespoons sake",
+                    "2 tablespoons brown sugar",
+                    "1 tablespoon grated ginger",
+                    "2 cloves garlic, minced",
+                    "Sesame seeds for garnish",
+                    "Green onions for garnish"
+                ],
+                instructions: [
+                    "Mix soy sauce, mirin, sake, and brown sugar for the teriyaki sauce.",
+                    "Cook rice according to package instructions.",
+                    "Stir-fry vegetables until tender-crisp, set aside.",
+                    "Cook chicken in the same pan until golden.",
+                    "Add teriyaki sauce and simmer until thickened.",
+                    "Serve chicken over rice with vegetables.",
+                    "Garnish with sesame seeds and green onions."
+                ],
+                tips: [
+                    "Use chicken thighs for more flavor",
+                    "Don't overcook the vegetables",
+                    "Let the sauce reduce until it coats the chicken"
+                ]
+            },
+            12: {
+                name: "Beef Steak",
+                category: "Dinner",
+                prepTime: "10 mins",
+                cookTime: "15 mins",
+                totalTime: "25 mins",
+                servings: 2,
+                calories: 520,
+                image: "assets/images/dish/12.jpg",
+                description: "Premium beef steak cooked to perfection, served with garlic butter and roasted vegetables.",
+                ingredients: [
+                    "2 ribeye steaks (250g each)",
+                    "4 tablespoons butter",
+                    "4 cloves garlic, crushed",
+                    "2 sprigs fresh rosemary",
+                    "2 tablespoons olive oil",
+                    "Sea salt and black pepper",
+                    "Mixed vegetables for roasting",
+                    "Fresh herbs for garnish"
+                ],
+                instructions: [
+                    "Bring steaks to room temperature and season generously.",
+                    "Heat a cast-iron skillet until very hot.",
+                    "Cook steaks 4-5 minutes per side for medium-rare.",
+                    "Add butter, garlic, and rosemary to the pan.",
+                    "Baste steaks with the melted butter mixture.",
+                    "Let rest for 5-10 minutes before serving.",
+                    "Serve with roasted vegetables and garlic butter."
+                ],
+                tips: [
+                    "Use room temperature steaks for even cooking",
+                    "Don't move the steaks while cooking",
+                    "Rest the meat to retain juices"
+                ]
+            }
+        };
+
+        // Load recipe content
+        function loadRecipe() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const recipeId = urlParams.get('id');
+            const recipe = recipes[recipeId];
+
+            if (recipe) {
+                document.title = `${recipe.name} - Recipe Manager`;
+
+                // Update recipe content
+                const recipeContent = `
+                    <div class="recipe-header">
+                        <h1 class="recipe-title">${recipe.name}</h1>
+                        <div class="recipe-meta">
+                            <span class="meta-item"><i class="uil uil-restaurant"></i> ${recipe.category}</span>
+                            <span class="meta-item"><i class="uil uil-clock"></i> ${recipe.totalTime}</span>
+                            <span class="meta-item"><i class="uil uil-users-alt"></i> ${recipe.servings} servings</span>
+                            <span class="meta-item"><i class="uil uil-fire"></i> ${recipe.calories} calories</span>
+                        </div>
+                    </div>
+                    <div class="recipe-image">
+                        <img src="${recipe.image}" alt="${recipe.name}" class="img-fluid rounded">
+                    </div>
+                    <div class="recipe-description">
+                        <p>${recipe.description}</p>
+                    </div>
+                    <div class="recipe-ingredients recipe-card">
+                        <h2 class="section-title"><i class="uil uil-list-ul"></i> Ingredients</h2>
+                        <ul id="ingredientsList" class="ingredients-list">
+                            ${recipe.ingredients.map(ingredient => `<li><i class="uil uil-check-circle"></i> ${ingredient}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="recipe-instructions recipe-card">
+                        <h2 class="section-title"><i class="uil uil-file-alt"></i> Instructions</h2>
+                        <ol class="instructions-list">
+                            ${recipe.instructions.map(step => `<li>${step}</li>`).join('')}
+                        </ol>
+                    </div>
+                    <div class="recipe-tips recipe-card">
+                        <h2 class="section-title"><i class="uil uil-lightbulb-alt"></i> Tips</h2>
+                        <ul class="tips-list">
+                            ${recipe.tips.map(tip => `<li><i class="uil uil-check"></i> ${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                document.getElementById('recipeContent').innerHTML = recipeContent;
+
+                // Update recipe info sidebar
+                const recipeInfo = `
+                    <div class="info-item">
+                        <i class="uil uil-clock-three"></i>
+                        <div class="info-content">
+                            <label>Prep Time</label>
+                            <span>${recipe.prepTime}</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="uil uil-fire"></i>
+                        <div class="info-content">
+                            <label>Cook Time</label>
+                            <span>${recipe.cookTime}</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="uil uil-clock"></i>
+                        <div class="info-content">
+                            <label>Total Time</label>
+                            <span>${recipe.totalTime}</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="uil uil-chart"></i>
+                        <div class="info-content">
+                            <label>Calories</label>
+                            <span>${recipe.calories} per serving</span>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('recipeInfo').innerHTML = recipeInfo;
+
+                // Set initial servings
+                document.getElementById('currentServings').value = recipe.servings;
+            } else {
+                window.location.href = 'menu.html';
+            }
+        }
+
+        // Adjust ingredient amounts based on servings
+        function adjustServings() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const recipeId = urlParams.get('id');
+            const recipe = recipes[recipeId];
+
+            if (recipe) {
+                const currentServings = parseInt(document.getElementById('currentServings').value);
+                const desiredServings = parseInt(document.getElementById('desiredServings').value);
+                const ratio = desiredServings / currentServings;
+
+                const ingredientsList = document.getElementById('ingredientsList');
+                const adjustedIngredients = recipe.ingredients.map(ingredient => {
+                    // Extract number and unit from ingredient string
+                    const match = ingredient.match(/^([\d.]+)\s*([^\d\s]+)\s+(.+)$/);
+                    if (match) {
+                        const [_, amount, unit, item] = match;
+                        const adjustedAmount = (parseFloat(amount) * ratio).toFixed(2);
+                        return `${adjustedAmount} ${unit} ${item}`;
+                    }
+                    return ingredient;
+                });
+
+                ingredientsList.innerHTML = adjustedIngredients.map(ingredient => `<li>${ingredient}</li>`).join('');
+            }
+        }
+
+        // Load recipe when page loads
+        document.addEventListener('DOMContentLoaded', loadRecipe);
+    </script>
+</body>
+
+</html> 
